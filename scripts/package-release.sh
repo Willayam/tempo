@@ -16,6 +16,7 @@ notarize() {
     xcrun notarytool submit "$1" "${credentials[@]}" --wait --output-format json > "$work/submission.json"
     jq -e '.status == "Accepted"' "$work/submission.json" || {
         jq '{id, status, message}' "$work/submission.json" >&2
+        xcrun notarytool log "$(jq -r .id "$work/submission.json")" "${credentials[@]}" >&2 || true
         return 1
     }
 }
@@ -29,11 +30,19 @@ xcodebuild -project safari/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Re
     -derivedDataPath "$work/build" \
     CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$CODESIGN_IDENTITY" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
     PROVISIONING_PROFILE_SPECIFIER= OTHER_CODE_SIGN_FLAGS=--timestamp \
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
     MARKETING_VERSION="${VERSION:?}" CURRENT_PROJECT_VERSION="${BUILD_NUMBER:?}" \
     build
 ditto "$work/build/Build/Products/Release/Tempo.app" Tempo.app
 lipo Tempo.app/Contents/MacOS/Tempo -verify_arch arm64 x86_64
 codesign --verify --deep --strict Tempo.app
+# Notarization rejects get-task-allow, the debugging entitlement Xcode adds to plain builds.
+for bundle in Tempo.app "Tempo.app/Contents/PlugIns/Tempo Extension.appex"; do
+    if codesign -d --entitlements - --xml "$bundle" 2>/dev/null | grep -q get-task-allow; then
+        echo "$bundle still has get-task-allow." >&2
+        exit 1
+    fi
+done
 ditto -c -k --keepParent Tempo.app "$work/submission.zip"
 notarize "$work/submission.zip"
 xcrun stapler staple Tempo.app
