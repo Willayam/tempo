@@ -1,7 +1,7 @@
 :root {
   color-scheme: light dark;
-  color: CanvasText;
-  background: Canvas;
+  color: var(--text, CanvasText);
+  background: var(--bg, Canvas);
   font: 13px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --secondary: light-dark(#55555d, #b6b6bd);
   --group: light-dark(#f4f4f6, #262629);
@@ -15,6 +15,26 @@
 @supports (color: AccentColor) {
   :root { --accent: AccentColor; }
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Chrome draws its own UI in Google's colors, so the popup does too. Safari keeps Apple's. */
+:root[data-browser="chrome"] {
+  --bg: light-dark(#fff, #202124);
+  --text: light-dark(#1f1f1f, #e8eaed);
+  --secondary: light-dark(#5f6368, #9aa0a6);
+  --group: light-dark(#f1f3f4, #292a2d);
+  --line: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.09));
+  --control: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --hover: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14));
+  --selected: light-dark(#fff, #45474a);
+  --accent: light-dark(#1a73e8, #8ab4f8);
+  --knob: light-dark(#fff, #062e6f);
+}
+
+/* Hold the first paint until the saved appearance is known, so a dark popup never flashes white. */
+:root:not([data-theme]) body { visibility: hidden; }
 
 * { box-sizing: border-box; }
 
@@ -170,7 +190,7 @@ button, select { color: inherit; }
 }
 
 .switch:checked { background: var(--accent); }
-.switch:checked::before { justify-self: end; }
+.switch:checked::before { justify-self: end; background: var(--knob, white); }
 
 select {
   max-width: 76px;

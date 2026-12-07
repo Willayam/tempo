@@ -2,11 +2,12 @@
   const api = globalThis.browser ?? globalThis.chrome;
   const storage = api.storage.local;
   const DEFAULTS = Object.freeze({
-    step: 0.1,
+    step: 0.5,
     preferredSpeed: 1.8,
     seekSeconds: 10,
     rememberPerSite: true,
     showOverlay: true,
+    appearance: "system", // "system" | "light" | "dark", for the popup
   });
 
   const SHORTCUTS = [

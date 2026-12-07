@@ -22,9 +22,15 @@
     }
   }
 
+  document.documentElement.dataset.browser = location.protocol.startsWith("safari") ? "safari" : "chrome";
+
   function renderSettings() {
+    document.documentElement.dataset.theme = settings.appearance;
     for (const input of document.querySelectorAll('input[name="step"]')) {
       input.checked = Number(input.value) === settings.step;
+    }
+    for (const input of document.querySelectorAll('input[name="appearance"]')) {
+      input.checked = input.value === settings.appearance;
     }
     for (const key of ["rememberPerSite", "showOverlay"]) {
       document.getElementById(key).checked = settings[key];
@@ -91,6 +97,12 @@
 
   for (const input of document.querySelectorAll('input[name="step"]')) {
     input.addEventListener("change", () => void saveSetting("step", Number(input.value)));
+  }
+  for (const input of document.querySelectorAll('input[name="appearance"]')) {
+    input.addEventListener("change", () => {
+      document.documentElement.dataset.theme = input.value;
+      void saveSetting("appearance", input.value);
+    });
   }
   for (const key of ["rememberPerSite", "showOverlay", "preferredSpeed"]) {
     const control = document.getElementById(key);

@@ -31,7 +31,7 @@ The project signs with the Cocco Ventures AB development team, so Safari loads i
 | X | Go forward 10 seconds |
 | V | Show or hide the speed readout |
 
-The default step is 0.1×. Change it in the popup along with your preferred speed and per-site memory.
+The default step is 0.5×. Change it in the popup along with your preferred speed and per-site memory.
 
 ## Privacy
 

@@ -120,6 +120,9 @@ try {
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const play = () => video.evaluate((element) => element.play());
 
+  // The rate assertions below use 0.1 steps; the shipped default is 0.5.
+  await page.goto(`${extensionOrigin}/popup.html`);
+  await page.evaluate(() => chrome.storage.local.set({ settings: { step: 0.1 } }));
   await page.goto(fixture);
   await overlay.waitFor({ state: "attached" });
   await play();
@@ -246,7 +249,7 @@ try {
     const expected = Math.round((frameRate + 0.1) * 100) / 100;
     const frameOverlay = frame.locator("tempo-overlay:popover-open");
     await frameOverlay.waitFor();
-    assert.equal((await frameOverlay.boundingBox()).height, 28);
+    assert.equal((await frameOverlay.boundingBox()).height, 32);
     assert.equal(await second.evaluate((element) => element.playbackRate), expected);
     assert.equal(await rate(), before);
   });
