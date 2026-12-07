@@ -9,7 +9,15 @@ Tempo adds keyboard shortcuts and an on-video speed readout to HTML video. Hover
 3. Click **Load unpacked** and select the `extension` folder.
 4. Reload any page that was open before you installed Tempo.
 
-Safari needs a Safari Web Extension wrapper around the same `extension` folder.
+## Load Tempo in Safari
+
+`safari/Tempo` is the Xcode wrapper Safari requires. It points at the same `extension` folder, so there is one copy of the code.
+
+1. Build it: `xcodebuild -project safari/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Debug -derivedDataPath safari/build -allowProvisioningUpdates build`.
+2. Open `safari/build/Build/Products/Debug/Tempo.app` once. That registers the extension.
+3. In Safari, open Settings, then Extensions, turn on Tempo, and allow it on every website.
+
+The project signs with the Cocco Ventures AB development team, so Safari loads it without "Allow unsigned extensions".
 
 ## Shortcuts
 
