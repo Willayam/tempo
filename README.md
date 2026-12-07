@@ -30,21 +30,17 @@ Tempo runs on every page because it can't know in advance where videos will be. 
 
 ## Install
 
+### Safari
+
+Download [Tempo.dmg](https://github.com/Willayam/tempo/releases/latest/download/Tempo.dmg), open it and drag Tempo to Applications. Open Tempo once, then turn it on in Safari Settings, under Extensions. The app is signed and notarized by Apple.
+
 ### Chrome
 
-Download `tempo-chrome-<version>.zip` from the [latest release](https://github.com/Willayam/tempo/releases/latest) and unzip it. Then:
+Download [tempo-chrome.zip](https://github.com/Willayam/tempo/releases/latest/download/tempo-chrome.zip) and unzip it. Then:
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and pick the unzipped folder.
-
-### Safari
-
-Safari only loads extensions that ship inside a signed Mac app. Build it from source:
-
-1. Clone this repo and open `safari/Tempo/Tempo.xcodeproj` in Xcode.
-2. Pick your own team under Signing & Capabilities for both targets.
-3. Run the **Tempo** scheme, then open Safari Settings, go to Extensions and turn Tempo on.
 
 ## Develop
 
@@ -55,13 +51,13 @@ npm install
 PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium
 npm run check     # privacy gate
 npm run verify    # loads the extension in Chromium and drives a test page
-npm run package   # dist/tempo-chrome-<version>.zip for the Chrome Web Store
+npm run package   # dist/tempo-chrome.zip for the Chrome Web Store
 ```
 
 After you change a file, reload Tempo on `chrome://extensions` and reload the tab.
 
-Store screenshots come from `scripts/store-screenshots.mjs`. The Mac app icon comes from `scripts/make-app-icon.swift`.
+Store screenshots come from `scripts/store-screenshots.mjs`. Every icon comes from `scripts/make-icon.swift`. Releases, signing and the secrets they need are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT. The store screenshots show Big Buck Bunny, © Blender Foundation, CC BY 3.0.
+MIT. The store screenshots show Big Buck Bunny, © Blender Foundation, CC BY 3.0. The Fraunces and Gabarito fonts are under the SIL Open Font License 1.1.
