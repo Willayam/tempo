@@ -25,7 +25,7 @@ The project signs with the Cocco Ventures AB development team, so Safari loads i
 | --- | --- |
 | S | Slow down by one step |
 | D | Speed up by one step |
-| R | Reset to 1× |
+| R | Reset to 1×. Press again to go back to the speed you had |
 | G | Toggle between 1× and your preferred speed |
 | Z | Go back 10 seconds |
 | X | Go forward 10 seconds |

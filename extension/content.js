@@ -314,7 +314,7 @@
     pill.setAttribute("aria-label", "Playback speed");
     const rate = document.createElement("span");
     rate.setAttribute("aria-live", "polite");
-    for (const [action, label, d] of [["slower", "Slower", "M2.5 6h7"], ["reset", "Reset speed"], ["faster", "Faster", "M2.5 6h7M6 2.5v7"]]) {
+    for (const [action, label, d] of [["slower", "Slower", "M2.5 6h7"], ["reset", "Normal speed or back"], ["faster", "Faster", "M2.5 6h7M6 2.5v7"]]) {
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-label", label);
@@ -570,10 +570,19 @@
     show(video, settings.showOverlay ? "Speed shown" : "Speed hidden");
   }
 
+  let resumeRate = null;
   const actions = {
     slower: (video) => setRate(video, video.playbackRate - settings.step),
     faster: (video) => setRate(video, video.playbackRate + settings.step),
-    reset: (video) => setRate(video, 1),
+    // R toggles: away from 1× it remembers the speed and resets; at 1× it goes back to that speed.
+    reset: (video) => {
+      if (video.playbackRate !== 1) {
+        resumeRate = video.playbackRate;
+        setRate(video, 1);
+      } else {
+        setRate(video, resumeRate ?? settings.preferredSpeed);
+      }
+    },
     preferred: (video) => setRate(video, video.playbackRate === settings.preferredSpeed ? 1 : settings.preferredSpeed),
     rewind: (video) => seek(video, -1),
     advance: (video) => seek(video, 1),

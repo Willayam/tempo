@@ -13,7 +13,7 @@
   const SHORTCUTS = [
     { action: "slower", key: "s", label: "Slower" },
     { action: "faster", key: "d", label: "Faster" },
-    { action: "reset", key: "r", label: "Normal speed" },
+    { action: "reset", key: "r", label: "Normal speed, then back" },
     { action: "preferred", key: "g", label: "Preferred speed" },
     { action: "rewind", key: "z", label: "Back 10 s" },
     { action: "advance", key: "x", label: "Forward 10 s" },

@@ -134,7 +134,7 @@ try {
 
   await check("D, S, G, G and R set the expected playback rates", async () => {
     assert.equal(await rate(), 1);
-    for (const [key, speed] of [["d", 1.1], ["s", 1], ["g", 1.8], ["g", 1], ["d", 1.1], ["r", 1]]) {
+    for (const [key, speed] of [["d", 1.1], ["s", 1], ["g", 1.8], ["g", 1], ["d", 1.1], ["r", 1], ["r", 1.1], ["r", 1]]) {
       await press(key);
       await expectRate(speed);
     }
