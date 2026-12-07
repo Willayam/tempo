@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tempo test video</title>
+  <style>
+    body { margin: 24px; background: #e8e8ed; color: #242429; font: 14px system-ui; }
+    #player { width: 640px; background: black; }
+    #player video { display: block; width: 100%; }
+    #player:fullscreen { display: grid; place-items: center; }
+    #player:fullscreen video { width: min(100vw, calc(100vh * 16 / 9)); }
+    label { display: block; margin-block: 16px; }
+    iframe { display: block; border: 0; width: 340px; height: 200px; }
+  </style>
+</head>
+<body>
+  <div id="player"><video id="video" src="fixture.mp4" width="640" height="360" muted playsinline controls></video></div>
+  <label>Text input <input></label>
+  <iframe src="frame.html" title="Second video"></iframe>
+</body>
+</html>

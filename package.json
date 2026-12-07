@@ -1,0 +1,11 @@
+{
+  "name": "tempo",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-privacy.mjs",
+    "verify": "node scripts/verify-chrome.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}
