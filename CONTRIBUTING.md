@@ -17,6 +17,8 @@ PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install chromium
 
 Load `extension/` in Chrome with **Load unpacked** on `chrome://extensions`. For Safari, open
 `safari/Tempo/Tempo.xcodeproj`, pick your own team for both targets and run the **Tempo** scheme.
+The project is generated from `safari/Tempo/project.yml`. To change it, edit that file and run
+`xcodegen` in `safari/Tempo`.
 
 ## Before opening a pull request
 
