@@ -30,6 +30,7 @@
           ],
         },
         { "path": "Assets.xcassets", "target-membership": [ "Tempo/resources" ] },
+        { "path": "AppIcon.icon", "target-membership": [ "Tempo/resources" ] },
         { "path": "Info.plist" },
         {
           "kind": "group",
@@ -50,6 +51,7 @@
             { "path": "Icon.png", "target-membership": [ "Tempo/resources" ] },
             { "path": "Style.css", "target-membership": [ "Tempo/resources" ] },
             { "path": "Script.js", "target-membership": [ "Tempo/resources" ] },
+            { "path": "Fraunces.woff2", "target-membership": [ "Tempo/resources" ] },
           ],
         },
       ],
