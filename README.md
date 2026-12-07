@@ -1,6 +1,6 @@
 # Tempo
 
-Tempo is a video speed controller for Chrome and Safari. It makes no network requests.
+Tempo is a video speed controller for Chrome and Safari. It makes no network requests. Download it at [tempo.williamlarsten.com](https://tempo.williamlarsten.com).
 
 Press D to speed a video up and S to slow it down. On YouTube the speed sits in YouTube's own control bar and looks like part of the player. On other sites a small pill appears at the corner of the video when you hover it, in that site's font.
 
