@@ -1,0 +1,30 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "wrangler.toml", ".github/workflows/website.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tempo-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the downloads are available
+        run: |
+          curl -fsSLI https://github.com/Willayam/tempo/releases/latest/download/Tempo.dmg > /dev/null
+          curl -fsSLI https://github.com/Willayam/tempo/releases/latest/download/tempo-chrome.zip > /dev/null
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.164.0"
+          command: deploy

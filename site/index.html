@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo · Video speed controller for Chrome and Safari</title>
+<meta name="description" content="Press D to speed a video up and S to slow it down, on any site. Tempo makes no network requests. Free and open source.">
+<meta name="theme-color" content="#f8f1e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1427" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/gabarito-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-italic-latin.woff2" crossorigin>
+<link rel="stylesheet" href="family.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="family.js" defer></script>
+<script src="preview.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><picture><source srcset="icon-dark.png" media="(prefers-color-scheme: dark)"><img src="icon.png" width="30" height="30" alt=""></picture><span class="name">Tempo</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#workflow">How it works</a>
+      <a href="#shortcuts">Shortcuts</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="aside link" href="https://github.com/Willayam/tempo">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap hero-inner"><div class="hero-grid">
+      <h1 id="headline" class="rise"><span class="w" style="--i:0"><span>Watch</span></span> <span class="w" style="--i:1"><span>at</span></span><br><span class="w" style="--i:2"><span>your</span></span> <span class="w" style="--i:3"><span>own</span></span><br class="last"> <span class="w" style="--i:4"><span><em>tempo.</em></span></span></h1>
+      <div class="plate sq"></div>
+      <div class="say after">
+        <p class="lede">Press <kbd>D</kbd> to speed a video up and <kbd>S</kbd> to slow it down. <br>Tempo works on any site and makes no network requests.</p>
+        <p class="note">Free and open source · Chrome · Safari on macOS 14+</p>
+      </div>
+      <div class="cta-row after">
+        <a class="key cta sq" href="/download/chrome" data-browser="chrome">Download for Chrome</a>
+        <a class="key sq" href="/download/mac" data-browser="safari">Download for Safari</a>
+      </div>
+
+      <figure class="preview">
+        <div class="demo sq" aria-hidden="true">
+          <div class="scene">
+            <svg class="hills far" viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0 60C60 60 90 25 150 25S240 70 300 70S360 60 400 60C460 60 490 25 550 25S640 70 700 70S760 60 800 60V100H0Z"/></svg>
+            <svg class="hills near" viewBox="0 0 800 100" preserveAspectRatio="none"><path d="M0 50C50 50 80 78 140 78S210 30 270 30S350 50 400 50C450 50 480 78 540 78S610 30 670 30S750 50 800 50V100H0Z"/></svg>
+          </div>
+          <div class="pill"><span class="step" data-key="s">−</span><b class="rate">1×</b><span class="step" data-key="d">+</span></div>
+          <div class="player">
+            <span class="play"></span>
+            <span class="track"><i class="fill"></i></span>
+            <span class="time">0:00 / 4:00</span>
+          </div>
+        </div>
+        <div class="preview-foot">
+          <div class="preview-controls" role="group" aria-label="Try the shortcuts" hidden>
+            <button class="key small sq" type="button" data-key="s"><b>S</b><span>Slower</span></button>
+            <button class="key small sq" type="button" data-key="d"><b>D</b><span>Faster</span></button>
+            <button class="key small sq" type="button" data-key="r"><b>R</b><span>Reset</span></button>
+            <button class="key small sq" type="button" data-key="g"><b>G</b><span>Preferred</span></button>
+          </div>
+          <figcaption aria-live="polite">A small pill in the corner of the video shows the speed.</figcaption>
+        </div>
+      </figure>
+    </div></div>
+  </section>
+
+  <section id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <h2 id="workflow-title" data-reveal>Two keys, <em>any video.</em></h2>
+      <ul class="tiles">
+        <li class="tile sq" data-reveal>
+          <div class="art art-keys" aria-hidden="true">
+            <span class="cap sq">S</span><span class="cap sq hit">D</span>
+          </div>
+          <h3>Change speed from the keyboard</h3>
+          <p>Each press of <kbd>D</kbd> or <kbd>S</kbd> changes the speed by 0.5×. Press <kbd>R</kbd> to drop to 1×, and press it again to return to the speed you had.</p>
+        </li>
+        <li class="tile sq" data-reveal>
+          <div class="art art-bar" aria-hidden="true">
+            <span class="shot wallpaper">
+              <span class="chips"><b>1:24 / 9:41</b><b class="picked">1.5×</b></span>
+            </span>
+          </div>
+          <h3>See the speed in the player</h3>
+          <p>On YouTube the speed sits in the control bar, next to the time. On other sites a small pill appears in the corner of the video when you hover it.</p>
+        </li>
+        <li class="tile sq" data-reveal>
+          <div class="art art-sites" aria-hidden="true">
+            <span class="site"><i></i><u></u><b>2×</b></span>
+            <span class="site"><i></i><u></u><b>1.5×</b></span>
+            <span class="site"><i></i><u></u><b>1×</b></span>
+          </div>
+          <h3>Keep a speed for each site</h3>
+          <p>Tempo remembers the last speed you used on each site. Press <kbd>G</kbd> to switch between 1× and your preferred speed, which starts at 1.8×.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="shortcuts" aria-labelledby="shortcuts-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="shortcuts-title" data-reveal>All seven <em>shortcuts.</em></h2>
+        <p class="lede" data-reveal>The keys match the Video Speed Controller extension. You can change the step and your preferred speed in the toolbar popup.</p>
+      </div>
+      <dl class="rows">
+        <div data-reveal><dt><kbd>D</kbd></dt><dd>Faster by one step</dd></div>
+        <div data-reveal><dt><kbd>S</kbd></dt><dd>Slower by one step</dd></div>
+        <div data-reveal><dt><kbd>R</kbd></dt><dd>Drop to 1×. Press again to return to the speed you had</dd></div>
+        <div data-reveal><dt><kbd>G</kbd></dt><dd>Switch between 1× and your preferred speed</dd></div>
+        <div data-reveal><dt><kbd>X</kbd></dt><dd>Forward 10 seconds</dd></div>
+        <div data-reveal><dt><kbd>Z</kbd></dt><dd>Back 10 seconds</dd></div>
+        <div data-reveal><dt><kbd>V</kbd></dt><dd>Show or hide the speed on the video</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="privacy-title" data-reveal>Nothing leaves <em>your browser.</em></h2>
+        <p class="lede" data-reveal>Tempo makes no network requests. It has no analytics and no account, and your settings stay on your device.</p>
+      </div>
+      <ul class="facts">
+        <li data-reveal><b>One permission.</b> Tempo asks for <code>storage</code>, which it uses to keep your settings.</li>
+        <li data-reveal><b>Checked on every build.</b> A check in CI fails the build if the extension ever gains a network API or another permission.</li>
+        <li data-reveal><b>Free and open source.</b> MIT license. The code is on <a class="link" href="https://github.com/Willayam/tempo">GitHub</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ridges" aria-hidden="true">
+    <svg class="ridge far" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 90C150 44 320 8 520 36C700 61 770 120 910 124C1085 129 1235 58 1440 24V240H0Z"/><path d="M0 90C150 44 320 8 520 36C700 61 770 120 910 124C1085 129 1235 58 1440 24"/></svg>
+    <svg class="ridge near" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 26C180 72 330 110 560 102C760 95 905 34 1100 16C1250 3 1365 30 1440 54V240H0Z"/><path d="M0 26C180 72 330 110 560 102C760 95 905 34 1100 16C1250 3 1365 30 1440 54"/></svg>
+  </div>
+
+  <section class="deep install" id="install" aria-labelledby="install-title">
+    <div class="wrap install-grid">
+      <div>
+        <h2 id="install-title" data-reveal>Install <em>Tempo.</em></h2>
+        <p class="lede" data-reveal>For Chrome and other Chromium browsers, and for Safari on macOS 14 or later. The Safari app is signed and notarized.</p>
+        <div class="acts" data-reveal>
+          <a class="key cta sq" href="/download/chrome" data-browser="chrome">Download for Chrome</a>
+          <a class="key sq" href="/download/mac" data-browser="safari">Download for Safari</a>
+        </div>
+      </div>
+      <div class="guides">
+        <div>
+          <h3 data-reveal>Chrome</h3>
+          <ol class="steps">
+            <li data-reveal>Unzip the download.</li>
+            <li data-reveal>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+            <li data-reveal>Click <strong>Load unpacked</strong> and pick the unzipped folder.</li>
+          </ol>
+          <p class="fine" data-reveal>Tempo is not in the Chrome Web Store yet. Until it is, Chrome loads it from a folder.</p>
+        </div>
+        <div>
+          <h3 data-reveal>Safari</h3>
+          <ol class="steps">
+            <li data-reveal>Open the downloaded disk image and drag Tempo to Applications.</li>
+            <li data-reveal>Open Tempo once from Applications.</li>
+            <li data-reveal>In Safari, open Settings and go to <strong>Extensions</strong>. Turn on Tempo and allow it on all websites.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="deep">
+  <div class="wrap">
+    <span class="copy">Tempo · MIT license · Made by <a class="link" href="https://williamlarsten.com">William Larsten</a></span>
+    <nav aria-label="Footer">
+      <a href="https://barcut.app"><span><b>BarCut</b> for screenshot history and markup</span></a>
+      <a href="https://see.computer"><span><b>See</b> for dictation and screen capture</span></a>
+      <a href="https://github.com/Willayam/tempo/releases/latest">Releases</a>
+    </nav>
+  </div>
+  <p class="word" aria-hidden="true">Your <em>tempo.</em></p>
+</footer>
+</body>
+</html>

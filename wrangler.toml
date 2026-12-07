@@ -1,0 +1,9 @@
+name = "tempo"
+compatibility_date = "2026-09-01"
+# Serves on tempo.<account>.workers.dev until the site has its own domain. Then set
+# workers_dev = false and add a [[routes]] block with custom_domain = true, like BarCut's.
+workers_dev = true
+
+[assets]
+directory = "site"
+html_handling = "auto-trailing-slash"
