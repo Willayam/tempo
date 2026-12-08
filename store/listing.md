@@ -26,6 +26,7 @@ screenshots the frames use.
 
 ## Chrome Web Store
 
+- Item ID: `jjfkcldadalnkjkgcinaialjloiaifce`. Store page: https://chromewebstore.google.com/detail/jjfkcldadalnkjkgcinaialjloiaifce
 - Package: `tempo-chrome.zip` from the latest GitHub release.
 - Title comes from the manifest: Tempo.
 - Summary, also from the manifest: Control video speed with keyboard shortcuts and an on-video readout. Settings stay on this device.
@@ -40,6 +41,7 @@ screenshots the frames use.
 
 ## Mac App Store
 
+- Apple ID: 6844675201. Not offered in China mainland, which needs a security assessment and an AIGC declaration.
 - Name: Tempo: Video Speed
 - Subtitle: Video speed from the keyboard
 - Promotional text: Press D to speed up any video in Safari and S to slow it down. Tempo makes no network requests.
