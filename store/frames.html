@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Store images. store/render.mjs screenshots each .frame at its own size. -->
+<link rel="stylesheet" href="../site/family.css">
+<style>
+  body { margin: 0; display: grid; gap: 40px; padding: 40px; justify-items: start; }
+  .frame { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--text); }
+  .frame::after { content: ""; position: absolute; inset: 0; background: url(../site/grain.png); opacity: var(--grain); pointer-events: none; }
+  .shot { width: 1280px; height: 800px; display: grid; grid-template-columns: 400px 1fr; align-items: center; gap: 48px; padding: 0 64px 0 80px; box-sizing: border-box; }
+  h1 { margin: 0 0 24px; font: 600 64px/1.02 var(--serif-48); letter-spacing: -0.02em; }
+  h1 em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--tomato); }
+  p { margin: 0; font-size: 22px; line-height: 1.45; color: var(--muted); }
+  .caps { display: flex; gap: 14px; margin-top: 36px; }
+  .cap { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; font: 600 26px/1 var(--text); color: var(--ink);
+    background: linear-gradient(var(--key-top, #fffdf8), var(--key-bot)); box-shadow: inset 0 1px 0 var(--key-light), 0 5px 0 var(--key-lip-deep), 0 12px 18px -6px var(--key-sh); }
+  .cap.hit { background: linear-gradient(var(--cta-top), var(--cta-bot)); color: #fff; box-shadow: inset 0 1px 0 var(--cta-light), 0 5px 0 var(--cta-lip), 0 12px 18px -6px var(--cta-sh); }
+  .window { justify-self: end; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(44, 29, 26, 0.12), 0 40px 60px -30px rgba(44, 29, 26, 0.55); }
+  .window img { display: block; }
+  .youtube { position: relative; overflow: visible; }
+  .youtube img { width: 736px; height: 460px; border-radius: 18px; }
+  /* YouTube's control bar, enlarged, so the speed Tempo adds to it reads at store size. */
+  .zoom { position: absolute; left: -36px; bottom: -44px; width: 396px; height: 72px; border-radius: 16px;
+    background: url(1-youtube.png) -200px -1354px / 2304px 1440px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 24px 40px -16px rgba(44, 29, 26, 0.6); }
+  .popup { justify-self: center; border-radius: 20px; }
+  .popup .crop { width: 330px; height: 681px; background: url(2-popup.png) -539px -44px / 1408px 880px; }
+  .center { display: grid; place-items: center; text-align: center; }
+  .privacy h1 { font-size: 72px; margin-top: 36px; }
+  .privacy .icon { margin: 0 auto; width: 168px; height: 168px; filter: drop-shadow(0 26px 30px rgba(44, 29, 26, 0.3)); }
+  .chips { display: flex; gap: 14px; margin-top: 40px; }
+  .chips span { padding: 14px 22px; border-radius: 16px; background: var(--card); font: 500 21px/1 var(--text); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .promo { width: 440px; height: 280px; grid-template-columns: auto auto; justify-content: center; gap: 22px; align-items: center; display: grid; }
+  .promo img { width: 104px; height: 104px; filter: drop-shadow(0 14px 16px rgba(44, 29, 26, 0.3)); }
+  .promo b { display: block; font: 600 54px/1 var(--serif-48); letter-spacing: -0.02em; }
+  .promo small { display: block; margin-top: 10px; font-size: 17px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <section class="frame shot" id="1-speed">
+    <div>
+      <h1>Watch at your own <em>tempo.</em></h1>
+      <p>Press D to speed a video up and S to slow it down. On YouTube the speed sits in the player's own controls.</p>
+      <div class="caps"><span class="cap">S</span><span class="cap hit">D</span></div>
+    </div>
+    <div class="window youtube"><img src="1-youtube.png" alt=""><div class="zoom"></div></div>
+  </section>
+
+  <section class="frame shot" id="2-settings">
+    <div>
+      <h1>Set it once, <em>then forget it.</em></h1>
+      <p>Pick the step, your preferred speed and whether Tempo remembers the speed on each site. Seven shortcuts cover the rest.</p>
+    </div>
+    <div class="window popup"><div class="crop"></div></div>
+  </section>
+
+  <section class="frame shot center privacy" id="3-privacy" style="grid-template-columns: 1fr; padding: 0;">
+    <div>
+      <img class="icon" src="../site/apple-touch-icon.png" alt="" style="border-radius: 38px;">
+      <h1>Nothing leaves <em>your browser.</em></h1>
+      <p>Tempo makes no network requests. Your settings stay on your computer.</p>
+      <div class="chips" style="justify-content: center;"><span>No tracking</span><span>No account</span><span>Open source</span></div>
+    </div>
+  </section>
+
+  <section class="frame promo" id="promo">
+    <img src="../site/apple-touch-icon.png" alt="" style="border-radius: 24px;">
+    <div><b>Tempo</b><small>Video speed from the keyboard</small></div>
+  </section>
+</body>
+</html>
