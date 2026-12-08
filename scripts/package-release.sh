@@ -36,13 +36,23 @@ xcodebuild -project safari/Tempo/Tempo.xcodeproj -scheme Tempo -configuration Re
 ditto "$work/build/Build/Products/Release/Tempo.app" Tempo.app
 lipo Tempo.app/Contents/MacOS/Tempo -verify_arch arm64 x86_64
 codesign --verify --deep --strict Tempo.app
-# Notarization rejects get-task-allow, the debugging entitlement Xcode adds to plain builds.
+# Notarization rejects get-task-allow, the debugging entitlement Xcode adds to plain builds. Safari
+# ignores an extension without the sandbox, and the app's window stays blank without network.client.
+entitlements() { codesign -d --entitlements - --xml "$1" 2>/dev/null; }
 for bundle in Tempo.app "Tempo.app/Contents/PlugIns/Tempo Extension.appex"; do
-    if codesign -d --entitlements - --xml "$bundle" 2>/dev/null | grep -q get-task-allow; then
+    if entitlements "$bundle" | grep -q get-task-allow; then
         echo "$bundle still has get-task-allow." >&2
         exit 1
     fi
+    if ! entitlements "$bundle" | grep -q com.apple.security.app-sandbox; then
+        echo "$bundle is missing the app sandbox." >&2
+        exit 1
+    fi
 done
+if ! entitlements Tempo.app | grep -q com.apple.security.network.client; then
+    echo "Tempo.app is missing network.client." >&2
+    exit 1
+fi
 ditto -c -k --keepParent Tempo.app "$work/submission.zip"
 notarize "$work/submission.zip"
 xcrun stapler staple Tempo.app
