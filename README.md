@@ -36,7 +36,9 @@ Download [Tempo.dmg](https://github.com/Willayam/tempo/releases/latest/download/
 
 ### Chrome
 
-Download [tempo-chrome.zip](https://github.com/Willayam/tempo/releases/latest/download/tempo-chrome.zip) and unzip it. Then:
+Install Tempo from the [Chrome Web Store](https://chromewebstore.google.com/detail/tempo/jjfkcldadalnkjkgcinaialjloiaifce).
+
+To load it by hand instead, download [tempo-chrome.zip](https://github.com/Willayam/tempo/releases/latest/download/tempo-chrome.zip) and unzip it. Then:
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
